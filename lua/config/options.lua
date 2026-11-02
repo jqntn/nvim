@@ -97,3 +97,21 @@ if vim.fn.has("win32") == 1 then
     end
   end
 end
+
+if vim.env.SSH_CONNECTION or vim.env.HERDR_ENV then
+  local send = require("vim.ui.clipboard.osc52").copy("+")
+  local last = { {}, "v" }
+  local function copy(lines, regtype)
+    last = { lines, regtype }
+    send(lines, regtype)
+  end
+  local function paste()
+    return last
+  end
+  vim.opt.clipboard = "unnamedplus"
+  vim.g.clipboard = {
+    name = "OSC 52",
+    copy = { ["+"] = copy, ["*"] = copy },
+    paste = { ["+"] = paste, ["*"] = paste },
+  }
+end
