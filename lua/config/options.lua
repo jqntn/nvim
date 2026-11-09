@@ -98,7 +98,7 @@ if vim.fn.has("win32") == 1 then
   end
 end
 
-if vim.env.SSH_CONNECTION or vim.env.HERDR_ENV then
+if vim.env.SSH_CONNECTION or vim.env.HERDR_ENV or vim.env.HC_TERMINAL_ID then
   local send = require("vim.ui.clipboard.osc52").copy("+")
   local last = { {}, "v" }
   local function copy(lines, regtype)
